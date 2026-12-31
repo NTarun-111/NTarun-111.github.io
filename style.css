@@ -52,6 +52,19 @@ a {
   color: var(--accent);
 }
 
+/* A link that looks like the text around it, with a faint underline */
+a.plain-link {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+a.plain-link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
