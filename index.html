@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Tarun Nixon, third-year B.Tech CSE (AI) student at IIITDM Kancheepuram, working on brain signals, machine learning and embedded systems.">
+  <title>Tarun Nixon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Intro: the top of the page ===== -->
+  <header class="wrap intro">
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+
+      <!-- Light/dark button. It is a hidden checkbox; style.css does the switching. -->
+      <label class="theme-button" title="Switch between light and dark">
+        <input type="checkbox" id="theme" aria-label="Switch between light and dark">
+        <span aria-hidden="true">◐ Theme</span>
+      </label>
+    </nav>
+
+    <h1>Tarun Nixon</h1>
+    <p class="lead">Third-year B.Tech CSE (AI) student at IIITDM Kancheepuram. I work on brain signals, machine learning and embedded systems.</p>
+
+    <!-- The EEG-style line. The numbers are x,y points joined together. -->
+    <svg class="signal" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="0,30 20,30 30,27 40,33 50,29 60,31 72,24 82,36 92,28 102,32 120,30 135,26 145,34 155,30 175,30 185,22 193,40 201,12 209,48 217,20 225,38 233,26 243,32 260,30 280,28 290,33 300,27 312,31 330,30 345,35 355,23 365,34 375,28 390,30 420,30 430,26 440,33 450,29 465,31 475,18 483,44 491,6 499,54 507,16 515,42 523,24 533,34 545,30 570,30 580,27 590,32 600,29 615,31 630,23 640,37 650,27 660,33 675,30 700,30 710,26 720,34 730,28 745,31 760,29 775,30 800,30" />
+    </svg>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== About ===== -->
+    <section id="about">
+      <h2>About</h2>
+      <p>I'm studying Computer Science with a major in AI and expect to graduate in 2028. I enjoy projects where software meets hardware, such as brain and muscle signals and drones. I'm also interested in game development and 3D modelling.</p>
+    </section>
+
+    <!-- ===== Experience: newest first. class="current" means a "Present" role ===== -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li class="current">
+          <p class="date">May 2026 – <span class="badge">Present</span></p>
+          <h3>Startup and Incubation Lead</h3>
+          <p class="place">E-Cell, IIITDM Kancheepuram</p>
+          <p>Leading the campus incubation pipeline, mentoring student startups from idea to prototype, and coordinating cross-club technical collaboration.</p>
+        </li>
+        <li class="current">
+          <p class="date">Mar 2026 – <span class="badge">Present</span></p>
+          <h3>Club Manager</h3>
+          <p class="place">CS Club</p>
+          <p>Event logistics for technical workshops and hackathons, plus club inventory and resources.</p>
+        </li>
+        <li class="current">
+          <p class="date">Jun 2025 – <span class="badge">Present</span></p>
+          <h3>BCI/EEG Research Intern</h3>
+          <p class="place">IIITDM Kancheepuram</p>
+          <p>EEG, EMG and EOG signal processing for human-device interaction; built an EMG-based game controller.</p>
+        </li>
+        <li>
+          <p class="date">May 2025 – Apr 2026</p>
+          <h3>Member, Electronic Controls Subsystem</h3>
+          <p class="place">Talpade Aero Design (TAD)</p>
+          <p>PID control algorithms for RC drones and embedded integration with airframe hardware.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Projects: each card is one link. Copy a whole <a>...</a> to add one ===== -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <a class="card" href="https://github.com/NTarun-111/Spacecraft-Anomaly-Detection">
+          <h3>Spacecraft Anomaly Detection</h3>
+          <p class="year">2026</p>
+          <p>ML pipeline for spacecraft telemetry. Isolation Forest ROC-AUC 0.959.</p>
+          <p class="tags">Python · Scikit-learn · TensorFlow</p>
+        </a>
+
+        <a class="card" href="https://github.com/NTarun-111/Tiny-NPU">
+          <h3>Tiny NPU</h3>
+          <p class="year">2026</p>
+          <p>Neural network accelerator in Verilog with bit-exact agreement with the Python reference; 96.7% accuracy on Iris.</p>
+          <p class="tags">Verilog · Python</p>
+        </a>
+
+        <a class="card" href="https://github.com/NTarun-111/EEG-Stress-Classification">
+          <h3>EEG Stress Classification</h3>
+          <p class="year">2026</p>
+          <p>Cognitive stress classification on the SAM40 dataset, tested on unseen subjects.</p>
+          <p class="tags">Python</p>
+        </a>
+
+        <a class="card" href="https://github.com/NTarun-111/ForestVirtualEnvironment-VR-">
+          <h3>Forest Virtual Environment (VR)</h3>
+          <p class="year">2026</p>
+          <p>VR forest for Meta Quest 3 with locomotion, teleportation and hand animation.</p>
+          <p class="tags">Unity · C#</p>
+        </a>
+
+        <a class="card" href="https://github.com/NTarun-111/EMG-dino-game">
+          <h3>EMG Dino Game</h3>
+          <p class="year">2025</p>
+          <p>Real-time muscle gestures control a game.</p>
+          <p class="tags">Arduino · Python</p>
+        </a>
+
+        <a class="card" href="https://github.com/NTarun-111/Food_Bridge">
+          <h3>Food Bridge</h3>
+          <p class="year">2026</p>
+          <p>Web app connecting food donors with nearby recipients.</p>
+          <p class="tags">HTML · CSS · JavaScript</p>
+        </a>
+
+        <a class="card" href="https://github.com/NTarun-111/New-RPG">
+          <h3>New RPG</h3>
+          <p class="year">2026 · <span class="badge">In progress</span></p>
+          <p>2D RPG.</p>
+          <p class="tags">Unity · C#</p>
+        </a>
+
+        <a class="card" href="https://github.com/NTarun-111/Drone-Control-Subsystems">
+          <h3>Drone Control Subsystems</h3>
+          <p class="year">2025</p>
+          <p>Five drone subsystems simulated on Arduino in TinkerCAD.</p>
+          <p class="tags">Arduino · TinkerCAD</p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd>C, C++, Python, Java, SQL, HTML, C#, Lua</dd>
+        <dt>ML and data</dt>
+        <dd>Scikit-learn, TensorFlow/Keras, PyTorch, Pandas, NumPy, Matplotlib, Seaborn</dd>
+        <dt>Tools</dt>
+        <dd>Git/GitHub, Linux, Jupyter, VS Code, Arduino IDE, MySQL, Unity</dd>
+        <dt>Design</dt>
+        <dd>AutoCAD, Blender, TinkerCAD, Roblox Studio</dd>
+      </dl>
+    </section>
+
+    <!-- ===== Education and achievement ===== -->
+    <section id="education">
+      <h2>Education</h2>
+      <h3>IIITDM Kancheepuram</h3>
+      <p class="place">B.Tech CSE (AI), expected 2028</p>
+      <h3>Al Khor International School, Qatar</h3>
+      <p class="place">2024</p>
+
+      <h2 class="sub">Achievement</h2>
+      <p>Best Performer, STTP on "Fundamentals of AI and Robotics: Theory and Practice", IIITDM Kancheepuram (Dec 2024)</p>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><a href="mailto:tarun.nixon123@gmail.com">tarun.nixon123@gmail.com</a></li>
+        <li><a href="https://linkedin.com/in/n-tarun09">linkedin.com/in/n-tarun09</a></li>
+        <li><a href="https://github.com/NTarun-111">github.com/NTarun-111</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+</body>
+</html>

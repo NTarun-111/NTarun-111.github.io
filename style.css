@@ -1,0 +1,298 @@
+/* ===== Colours =====
+   Change a colour here and it changes everywhere.
+   Each line is: light-dark(colour in light mode, colour in dark mode) */
+:root {
+  color-scheme: light dark;   /* start with your phone or laptop setting */
+
+  --background: light-dark(#ffffff, #0f1115);
+  --card:       light-dark(#f7f8fa, #171a21);
+  --text:       light-dark(#1a1d23, #e8eaee);
+  --muted:      light-dark(#5b6270, #a0a7b4);
+  --line:       light-dark(#e3e6eb, #2a2f39);
+  --accent:     light-dark(#1d5fd6, #6ea8ff);   /* the one blue */
+}
+
+/* When the Theme button is switched on, use the opposite of the device setting */
+:root:has(#theme:checked) {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(#theme:checked) {
+    color-scheme: light;
+  }
+}
+
+/* ===== Basics ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* The centred column that holds everything */
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  line-height: 1.15;
+  margin: 56px 0 12px;
+}
+
+h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin: 0 0 20px;
+}
+
+h2.sub {
+  margin-top: 40px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+p {
+  margin: 8px 0 0;
+}
+
+section {
+  padding: 48px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* ===== Intro ===== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-top: 20px;
+  font-size: 0.9rem;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* The Theme button, pushed to the right end of the menu */
+.theme-button {
+  position: relative;
+  margin-left: auto;
+  padding: 2px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The checkbox is invisible but still works with mouse, touch and keyboard */
+.theme-button input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.theme-button:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 34em;
+}
+
+/* The EEG line */
+.signal {
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin: 28px 0;
+}
+
+.signal polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;   /* keeps it thin on every screen */
+}
+
+/* ===== Experience timeline ===== */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 32px 28px;
+  border-left: 1px solid var(--line);
+  margin-left: 6px;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+/* The dot on the line: hollow for past roles, filled for current ones */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--background);
+  border: 2px solid var(--muted);
+}
+
+.timeline li.current::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.date,
+.year {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.place {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+/* The small "Present" and "In progress" labels */
+.badge {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ===== Project cards ===== */
+.grid {
+  display: grid;
+  /* Two columns when there is room, one on a phone */
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card:hover h3 {
+  color: var(--accent);
+}
+
+/* Pushes the tool names to the bottom of each card */
+.tags {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ===== Skills ===== */
+.skills {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.skills dt {
+  font-weight: 600;
+}
+
+.skills dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+#education h3 {
+  margin-top: 16px;
+}
+
+/* ===== Contact ===== */
+.contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact li {
+  margin-bottom: 8px;
+}
+
+/* ===== Small phones ===== */
+@media (max-width: 480px) {
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .skills dd {
+    margin-bottom: 12px;
+  }
+}
